@@ -1,0 +1,25 @@
+/* Alumni page: spotlight cards (photo + name, batch, role, quote) and a call to action.
+   3 cards per row on laptops, 2 on tablets, 1 on phones. Placeholder photo boxes are dashed until a real photo is added. */
+.wes-alumni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.wes-alum{background:#fff;border:1px solid var(--wes-blush);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 24px -18px rgba(77,14,19,.4)}
+.wes-alum__photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--wes-blush)}
+div.wes-alum__photo{display:flex;align-items:center;justify-content:center;border-bottom:2px dashed var(--wes-beige);background:repeating-linear-gradient(135deg,#F1DDE5 0 12px,#ECD3DD 12px 24px)}
+div.wes-alum__photo span{font-weight:700;color:var(--wes-raspberry);font-size:.95rem;background:rgba(255,255,255,.8);padding:6px 12px;border-radius:999px}
+.wes-alum__body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.wes-alum__name{font-size:1.25rem;margin:0}
+.wes-alum__meta{margin:0;font-size:.88rem;font-weight:700;color:var(--wes-raspberry)}
+.wes-alum__role{margin:0;font-weight:600;color:var(--wes-brown)}
+.wes-alum__quote{margin:10px 0 0;font-family:var(--wes-font-head);font-style:italic;color:var(--wes-maroon);line-height:1.5}
+.wes-alum__quote::before{content:"\201C"}.wes-alum__quote::after{content:"\201D"}
+.wes-alum__link{margin-top:10px;font-weight:700;color:var(--wes-brick)}
+.wes-alumni-cta{background:var(--wes-maroon);color:var(--wes-blush);border-radius:6px;padding:36px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.wes-alumni-cta h2{color:#fff;margin:0 0 6px}.wes-alumni-cta p{margin:0;max-width:56ch}
+.wes-alumni-cta__actions{display:flex;flex-wrap:wrap;gap:12px}
+.wes-alumni-cta .wes-btn--ghost{color:#fff;border-color:var(--wes-blush);overflow-wrap:anywhere}
+.wes-alumni-cta .wes-btn--ghost:hover{background:#fff;color:var(--wes-maroon)}
+@media(max-width:960px){.wes-alumni{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wes-alumni{grid-template-columns:minmax(0,1fr)}.wes-alumni-cta{padding:24px}}
+/* WES position badge on each alumni card */
+.wes-alum__pos{align-self:flex-start;margin:0 0 6px;padding:3px 10px;border-radius:999px;background:var(--wes-blush);color:var(--wes-maroon);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+/* Highlight line on an alumni card (e.g. Harvard, gold medals, Mitacs GRI) */
+.wes-alum__note{align-self:flex-start;margin:8px 0 0;padding:4px 10px;border-left:3px solid var(--wes-crimson,#AE253F);background:#FBF1F4;color:var(--wes-maroon);font-size:.86rem;font-weight:700;line-height:1.4}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<title>Register for IKHTIRAH’27 | Women Engineering Society, GIKI</title>
+<meta name="description" content="Register for IKHTIRAH’27 by the Women Engineering Society, GIKI, as a participant or as an ambassador.">
+<meta name="theme-color" content="#7A1527">
+<meta property="og:title" content="Register for IKHTIRAH’27 | WES GIKI">
+<link rel="icon" href="assets/images/wes-logo.jpg">
+<link rel="stylesheet" href="css/wes-shared.css"><link rel="stylesheet" href="css/wes-register.css"><link rel="stylesheet" href="css/wes-type.css">
+<script src="js/wes-nav.js" defer></script>
+<script type="module" src="js/wes-reg/pages/landing.js"></script></head>
+<body class="wes-page"><a class="wes-skip" href="#main">Skip to content</a>
+<header class="wes-header"><div class="wes-wrap wes-header__row">
+<a class="wes-brand" href="index.html"><img src="assets/images/wes-logo.jpg" alt="Women Engineering Society logo"><span>Women Engineering Society<small>GIKI</small></span></a>
+<button class="wes-nav-toggle" aria-expanded="false" aria-controls="wes-nav">Menu</button>
+<nav class="wes-nav" id="wes-nav" aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="past-events.html">Events</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="contact.html">Contact Us</a></li><li><a class="wes-badge" href="register.html" aria-current="page">Sign in for IKHTIRAH’27</a></li>
+</ul></nav></div></header>
+<main id="main">
+<section class="wes-section wes-pagebanner"><div class="wes-wrap"><p class="wes-eyebrow">Registrations</p><h1>Register for IKHTIRAH’27</h1><p class="wes-reg-banner__lead">Pitch a startup, speak your mind, or run a stall at FemFest. Choose how you’d like to join, sign in with Google, and register in a few minutes.</p><div class="wes-meta-pills" id="event-meta" aria-live="polite"></div></div></section>
+
+<section class="wes-section wes-section--tint wes-reg" aria-label="Ways to register"><div class="wes-wrap">
+<div id="closed-note" class="wes-reg-closed" hidden></div>
+<div class="wes-paths">
+<article class="wes-card wes-path wes-path--featured" data-path="participant">
+<h2>Register as a Participant</h2>
+<ul class="wes-path__list">
+<li>Choose 1 to 5 modules: Startup, HerSpeaks (English and Urdu) and FemFest</li>
+<li>Pick your room type and transport</li>
+<li>See your fee update live, then upload your payment receipt</li>
+</ul>
+<a class="wes-btn wes-btn--block" href="register-participant.html" data-register>Start participant registration</a>
+</article>
+<article class="wes-card wes-path" data-path="ambassador">
+<h2>Register as an Ambassador</h2>
+<ul class="wes-path__list">
+<li>Create your own referral code</li>
+<li>Invite friends and classmates to register with it</li>
+<li>Earn up to 100% off your own registration fee</li>
+</ul>
+<a class="wes-btn wes-btn--ghost wes-btn--block" href="register-ambassador.html" data-register>Become an ambassador</a>
+</article>
+</div>
+<p class="wes-reg-foot">Already registered? <a href="my-status.html">Sign in to see your status</a></p>
+</div></section>
+</main>
+<script>
+/* Safety net: if the page's scripts haven't started within 20 seconds (slow network or a stalled
+   local server), replace the spinner with a message and a Reload button. */
+setTimeout(function () {
+  var s = document.querySelector('#app > .wes-page-state');
+  if (s && /Loading/.test(s.textContent)) {
+    s.innerHTML = '<div class="wes-alert wes-alert--warning" role="alert"><span class="wes-alert__icon" aria-hidden="true">!</span><div><strong>This is taking longer than expected</strong><p>Please check your internet connection and reload the page.</p></div></div><button class="wes-btn" type="button" onclick="location.reload()">Reload</button>';
+  }
+}, 20000);
+</script>
+<noscript><div class="wes-wrap"><p class="wes-alert wes-alert--warning">Please turn on JavaScript in your browser to register.</p></div></noscript>
+
+<footer class="wes-footer"><div class="wes-wrap"><div class="wes-footer__grid">
+<div class="wes-footer__brand"><img src="assets/images/wes-logo.jpg" alt=""><span>Women Engineering Society<br><small style="font:400 .95rem system-ui;color:#E1C2CF">Ghulam Ishaq Khan Institute of Engineering Sciences and Technology</small></span></div>
+<div><h2>Explore</h2><a href="index.html">Home</a><a href="about.html">About</a><a href="past-events.html">Events</a><a href="alumni.html">Alumni</a><a href="contact.html">Contact Us</a></div>
+<div><h2>Join</h2><a href="register.html">Register for IKHTIRAH’27</a><a href="my-status.html">My registration status</a><a href="mailto:wes.gikinstitute@gmail.com" target="_blank" rel="noopener">wes.gikinstitute@gmail.com</a></div>
+</div><p class="wes-footer__legal">&copy; 2026 Women Engineering Society, GIKI. All rights reserved.</p></div></footer>
+</body></html>

@@ -1,0 +1,39 @@
+/* Contact Us page: form on the left, small contact boxes on the right */
+.wes-contact{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.wes-contact{grid-template-columns:1fr}}
+
+.wes-cform,.wes-reach__box{background:#fff;border-radius:14px;box-shadow:0 2px 6px rgba(77,14,19,.10),0 12px 32px rgba(77,14,19,.12)}
+.wes-cform{padding:28px 30px 26px}
+.wes-section .wes-cform h2,.wes-section .wes-reach h2{font-size:1.5rem}
+.wes-cform__hint{margin:-4px 0 20px;color:var(--wes-brown)}
+.wes-cform__row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.wes-cform__row{grid-template-columns:1fr;gap:0}.wes-cform{padding:22px 18px}}
+
+.wes-field{margin-bottom:12px}
+.wes-field label{display:block;font-weight:700;font-size:.92rem;color:var(--wes-maroon);margin-bottom:5px}
+.wes-field__opt{font-weight:400;color:var(--wes-beige)}
+.wes-field input,.wes-field textarea{width:100%;font:inherit;color:var(--wes-brown);background:#fff;border:1.5px solid var(--wes-blush);border-radius:8px;padding:10px 12px;transition:border-color .15s,box-shadow .15s}
+.wes-field textarea{resize:vertical;min-height:120px}
+.wes-field input::placeholder{color:#c9b3ae}
+.wes-field input:focus,.wes-field textarea:focus{outline:none;border-color:var(--wes-raspberry);box-shadow:0 0 0 3px rgba(177,81,118,.18)}
+.wes-field.is-bad input,.wes-field.is-bad textarea{border-color:var(--wes-brick)}
+.wes-field__err{min-height:1.1em;margin:4px 0 0;font-size:.84rem;color:var(--wes-brick)}
+.wes-cform .wes-btn{margin-top:4px}
+.wes-cform__note{margin:10px 0 0;font-size:.85rem;color:#8a6a66}
+.wes-cform__status{margin:8px 0 0;font-weight:700;color:var(--wes-raspberry)}
+.wes-cform__status:empty{display:none}
+
+.wes-reach{display:flex;flex-direction:column;gap:14px}
+.wes-reach h2{margin-bottom:2px}
+.wes-reach__box{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;color:var(--wes-brown);border:1.5px solid transparent;transition:border-color .15s,transform .15s}
+.wes-reach__box:hover{border-color:var(--wes-pink);transform:translateY(-2px)}
+.wes-reach__icon{flex:0 0 44px;height:44px;border-radius:50%;background:var(--wes-tint);display:flex;align-items:center;justify-content:center}
+.wes-reach__icon svg{width:22px;height:22px;fill:none;stroke:var(--wes-brick);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wes-reach__label{display:block;font-weight:700;color:var(--wes-maroon)}
+.wes-reach__detail{display:block;font-size:.9rem;color:var(--wes-raspberry);word-break:break-all}
+
+/* Email box: three small actions under the address */
+.wes-reach__box--email:hover{transform:none}
+.wes-reach__actions{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.wes-reach__actions a,.wes-reach__copy{font:700 .84rem var(--wes-font-body);color:var(--wes-brick);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wes-reach__actions a:hover,.wes-reach__copy:hover{color:var(--wes-maroon)}

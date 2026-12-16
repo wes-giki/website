@@ -1,0 +1,14 @@
+node_modules/
+.clasp.json
+.clasprc.json
+tests/e2e/screenshots/
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Archives and local leftovers (not part of the site)
+*.zip
+_incoming/
+_staging_site/
+__pycache__/
+dist/

@@ -1,0 +1,12 @@
+{
+  "name": "ikhtirah-registration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IKHTIRAH registration system – WES GIKI",
+  "scripts": {
+    "start": "npx serve . -l 8080",
+    "test": "node tests/backend/run-tests.cjs && node tests/frontend/fee-parity.test.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

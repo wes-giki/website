@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Ikhtira registration pages: register.html, register-participant.html,
+   register-ambassador.html, my-status.html.
+   Load order on every page: wes-shared.css → wes-register.css → wes-type.css (last).
+   Colours and fonts come from the --wes-* variables in wes-shared.css.
+   ========================================================================== */
+
+/* Sections (same spacing as the rest of the site) */
+.wes-section{padding:72px 0}
+.wes-section--tint{background:var(--wes-tint)}
+@media(max-width:860px){.wes-section{padding:48px 0}}
+.wes-reg{padding-top:40px}
+@media(max-width:860px){.wes-reg{padding-top:28px}}
+
+/* Cards inside a registration section use the card tier, not the section tier */
+.wes-page main .wes-section.wes-reg h2{font-size:var(--wes-fs-h3);line-height:1.25}
+.wes-page main .wes-section.wes-reg .wes-modal h2{font-size:var(--wes-fs-h3)}
+.wes-page .wes-pagebanner p.wes-reg-banner__lead{color:var(--wes-tint);font-size:var(--wes-fs-lead);max-width:60ch;margin:14px 0 0}
+
+/* Helpers */
+.wes-stack>*+*{margin-top:16px}
+.wes-stack-lg>*+*{margin-top:24px}
+.wes-cluster{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.wes-cluster--between{justify-content:space-between}
+.wes-cluster--center{justify-content:center}
+.wes-text-center{text-align:center}
+.wes-text-muted{color:#6b4a45}
+.wes-text-sm{font-size:var(--wes-fs-small)}
+.wes-text-xs{font-size:var(--wes-fs-meta)}
+.wes-mono{font-family:ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.02em}
+.wes-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wes-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+
+/* Demo-mode notice (only while API_URL is empty) */
+.wes-demo-banner{background:#fdf6e7;color:#7a5209;border-bottom:1px solid #ecd9ae;text-align:center;font-size:var(--wes-fs-meta);font-weight:600;padding:6px 16px}
+
+/* Buttons (extends the shared .wes-btn) */
+.wes-btn[disabled],.wes-btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.wes-btn--sm{padding:8px 16px;font-size:var(--wes-fs-small)}
+.wes-btn--block{width:100%;border-radius:8px}
+.wes-btn--whatsapp{background:#1f7a46;border-color:#1f7a46}
+.wes-btn--whatsapp:hover{background:#17603a;border-color:#17603a}
+.wes-btn .wes-spinner{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.wes-linkbtn{background:none;border:0;padding:4px 0;font:600 var(--wes-fs-small) var(--wes-font-body);color:var(--wes-brick);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wes-linkbtn:hover{color:var(--wes-maroon)}
+.wes-spinner{display:inline-block;width:28px;height:28px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:wes-spin .7s linear infinite}
+@keyframes wes-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.wes-spinner{animation-duration:2s}}
+
+/* Cards (same look as the Login card) */
+.wes-card{background:#fff;border:1px solid var(--wes-blush);border-radius:10px;padding:28px 32px 32px;box-shadow:0 18px 40px -28px rgba(77,14,19,.45)}
+.wes-page .wes-card__title{margin:0 0 8px}
+.wes-card__lead{margin:0 0 24px;color:var(--wes-brown)}
+@media(max-width:600px){.wes-card{padding:22px 18px 24px}}
+
+/* Two-column form + sticky fee summary */
+.wes-reg__layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.wes-reg__aside{position:sticky;top:96px}
+@media(max-width:960px){.wes-reg__layout{grid-template-columns:1fr}.wes-reg__aside{position:static}}
+
+/* Signed-in bar */
+.wes-userbar{margin-bottom:24px}
+.wes-user-chip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff;border:1px solid var(--wes-blush);border-radius:999px;padding:6px 18px 6px 6px;font-size:var(--wes-fs-small)}
+.wes-user-chip__avatar{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--wes-brick);color:#fff;font-weight:700;object-fit:cover}
+.wes-user-chip__text{flex:1;min-width:0;overflow-wrap:anywhere}
+.wes-user-chip__email{color:var(--wes-maroon)}
+.wes-user-chip__actions{display:flex;gap:16px}
+@media(max-width:600px){.wes-user-chip{border-radius:10px;padding:10px 14px}}
+
+/* Fields (same look as the Login page fields) */
+.wes-field{margin-bottom:18px;display:block}
+.wes-field label,.wes-field__label{display:block;font-weight:700;color:var(--wes-maroon);margin-bottom:6px}
+.wes-req{color:var(--wes-brick);margin-left:2px}
+.wes-field__opt{font-weight:400;color:#8a6a66}
+.wes-input,.wes-select{width:100%;padding:12px 14px;border:1px solid var(--wes-beige);border-radius:8px;font:1rem var(--wes-font-body);background:#fff;color:var(--wes-brown);transition:border-color .15s,box-shadow .15s}
+.wes-input::placeholder{color:#b49894}
+.wes-input:hover,.wes-select:hover{border-color:var(--wes-raspberry)}
+.wes-input:focus,.wes-select:focus{outline:none;border-color:var(--wes-brick);box-shadow:0 0 0 3px rgba(174,37,63,.18)}
+.wes-input[aria-invalid="true"],.wes-select[aria-invalid="true"]{border-color:#9b2c26;box-shadow:0 0 0 3px rgba(155,44,38,.12)}
+.wes-input[readonly]{background:#fdf9fa;color:#6b4a45;cursor:default}
+.wes-input[readonly]:hover,.wes-input[readonly]:focus{border-color:var(--wes-beige);box-shadow:none}
+.wes-input--code{font-family:ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.06em}
+.wes-select{appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%234D0E13' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.wes-hint{font-size:var(--wes-fs-meta);margin:6px 0 0;color:#6b4a45}
+.wes-error{color:#9b2c26;font-size:var(--wes-fs-meta);margin:6px 0 0;font-weight:600}
+.wes-error:empty{display:none}
+.wes-row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.wes-row .wes-field--full{grid-column:1/-1}
+@media(max-width:600px){.wes-row{grid-template-columns:1fr}}
+.wes-inputwrap{position:relative}
+.wes-inputwrap .wes-input{padding-right:130px}
+.wes-inputwrap__status{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:var(--wes-fs-meta);font-weight:700;pointer-events:none;color:#6b4a45}
+.wes-inputwrap__status[data-state="ok"]{color:#2f6b34}
+.wes-inputwrap__status[data-state="bad"]{color:#9b2c26}
+.wes-check{display:flex;gap:12px;align-items:flex-start}
+.wes-check input{width:20px;height:20px;margin-top:3px;accent-color:var(--wes-brick);flex:none}
+.wes-legend{font-family:var(--wes-font-head);color:var(--wes-maroon);font-size:var(--wes-fs-h4);font-weight:700;margin-bottom:6px;padding:0}
+fieldset.wes-fieldset{border:0;margin:0;padding:0;min-width:0}
+
+/* Steps */
+.wes-stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;margin:0 0 28px;padding:0}
+.wes-stepper__item{display:grid;gap:8px;font-size:var(--wes-fs-meta);font-weight:700;color:#8a6a66;letter-spacing:.04em;text-transform:uppercase}
+.wes-stepper__bar{height:5px;border-radius:999px;background:var(--wes-blush)}
+.wes-stepper__item.is-active,.wes-stepper__item.is-done{color:var(--wes-brick)}
+.wes-stepper__item.is-active .wes-stepper__bar,.wes-stepper__item.is-done .wes-stepper__bar{background:var(--wes-brick)}
+@media(max-width:600px){.wes-stepper__label{display:none}.wes-stepper__item.is-active .wes-stepper__label{display:inline}}
+.wes-step-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}
+.wes-step-actions .wes-btn:only-child{margin-left:auto}
+
+/* Choice cards (modules, room, transport) */
+.wes-choices{display:grid;gap:12px}
+.wes-choices--2{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.wes-choice{position:relative;background:#fff;border:1.5px solid var(--wes-beige);border-radius:10px;transition:border-color .15s,background .15s,box-shadow .15s}
+.wes-choice:hover{border-color:var(--wes-raspberry)}
+.wes-choice__control{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wes-choice__body{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:16px;pointer-events:none}
+.wes-choice__tick{width:22px;height:22px;margin-top:2px;border-radius:6px;border:2px solid var(--wes-beige);background:#fff;display:grid;place-items:center}
+.wes-choice__control[type="radio"]+.wes-choice__body .wes-choice__tick{border-radius:50%}
+.wes-choice__title{display:block;font-weight:700;color:var(--wes-maroon)}
+.wes-choice__desc{display:block;font-size:var(--wes-fs-meta);color:#6b4a45;margin-top:2px}
+.wes-choice__price{font-weight:700;color:var(--wes-brick);white-space:nowrap}
+.wes-choice__control:checked+.wes-choice__body .wes-choice__tick{background:var(--wes-brick);border-color:var(--wes-brick)}
+.wes-choice__control:checked+.wes-choice__body .wes-choice__tick::after{content:"";width:10px;height:6px;border:2.5px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.wes-choice__control[type="radio"]:checked+.wes-choice__body .wes-choice__tick::after{width:8px;height:8px;border:0;border-radius:50%;background:#fff;transform:none}
+.wes-choice:has(.wes-choice__control:checked){border-color:var(--wes-brick);background:var(--wes-tint)}
+.wes-choice:has(.wes-choice__control:focus-visible){outline:3px solid var(--wes-brick);outline-offset:2px}
+.wes-choice:has(.wes-choice__control:disabled){opacity:.5}
+.wes-choice__extra{position:relative;z-index:1;padding:0 16px 16px 50px}
+.wes-choice__extra .wes-field{margin-bottom:0}
+
+/* Fee summary */
+.wes-summary{padding:24px}
+.wes-page .wes-summary h2{font:700 var(--wes-fs-meta) var(--wes-font-body);letter-spacing:.15em;text-transform:uppercase;color:var(--wes-brick);margin:0 0 14px}
+.wes-summary__lines{display:grid;gap:10px;font-size:var(--wes-fs-small)}
+.wes-summary__line{display:flex;justify-content:space-between;gap:12px}
+.wes-summary__line--discount{color:#2f6b34;font-weight:700}
+.wes-summary__empty{color:#6b4a45;margin:0}
+.wes-summary__total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:14px;border-top:2px solid var(--wes-maroon);font-weight:700;color:var(--wes-maroon)}
+.wes-summary__amount{font-family:var(--wes-font-head);font-size:1.75rem;color:var(--wes-brick)}
+.wes-summary__note{margin:14px 0 0;font-size:var(--wes-fs-meta);color:#6b4a45}
+.wes-feebar{position:sticky;bottom:12px;z-index:5;display:none;justify-content:space-between;align-items:center;margin-top:24px;padding:12px 18px;border-radius:10px;background:var(--wes-maroon);color:#fff;box-shadow:0 10px 30px -10px rgba(77,14,19,.6)}
+.wes-feebar strong{font-family:var(--wes-font-head);font-size:1.25rem}
+@media(max-width:960px){.wes-feebar{display:flex}}
+
+/* Notices (same family as .wes-notice / .wes-msg on the Login page) */
+.wes-alert{display:flex;gap:12px;padding:12px 16px;border-left:4px solid;border-radius:0 6px 6px 0;font-size:var(--wes-fs-small)}
+.wes-alert__icon{flex:none;font-weight:800}
+.wes-alert strong{display:block;margin-bottom:2px;color:inherit}
+.wes-alert p{margin:0}.wes-alert p+p{margin-top:4px}
+.wes-alert a{color:inherit;font-weight:700}
+.wes-page main .wes-alert p{font-size:var(--wes-fs-small)}
+.wes-alert--info{background:#fbf2ee;border-color:var(--wes-raspberry);color:var(--wes-brown)}
+.wes-alert--success{background:#f1f6ef;border-color:#3d7a3d;color:#24512a}
+.wes-alert--warning{background:#fdf6e7;border-color:#b98516;color:#6b4a08}
+.wes-alert--danger{background:#fdf4f3;border-color:#9b2c26;color:#7d211c}
+
+/* Payment status labels (not .wes-badge: that name is the Login pill in the header) */
+.wes-status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:var(--wes-fs-meta);font-weight:700}
+.wes-status-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.wes-status-badge--pending{background:#fdf6e7;color:#7a5209}
+.wes-status-badge--verified{background:#f1f6ef;color:#2f6b34}
+.wes-status-badge--rejected{background:#fdf4f3;color:#9b2c26}
+
+/* Payment accounts */
+.wes-accounts{display:grid;gap:10px}
+.wes-account{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:8px;background:#fdf9fa;border:1px solid var(--wes-blush)}
+.wes-account__bank{font-weight:700;color:var(--wes-maroon)}
+.wes-account__meta{font-size:var(--wes-fs-meta);color:#6b4a45}
+.wes-account__number{font-family:ui-monospace,Consolas,"Courier New",monospace;font-weight:700;color:var(--wes-brown);overflow-wrap:anywhere}
+
+/* Review list */
+.wes-review{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0;font-size:var(--wes-fs-small)}
+.wes-review dt{color:#6b4a45}
+.wes-review dd{margin:0;color:var(--wes-maroon);font-weight:600;overflow-wrap:anywhere}
+.wes-review__list{margin:0;padding-left:1.1em}
+.wes-page main .wes-review li{font-size:var(--wes-fs-small)}
+@media(max-width:520px){.wes-review{grid-template-columns:1fr}.wes-review dd{margin-bottom:8px}}
+.wes-divider-line{border:0;border-top:1px solid var(--wes-blush);margin:24px 0}
+
+/* Receipt upload (dashed box, like the profile photo box on Sign up) */
+.wes-dropzone{position:relative;display:grid;place-items:center;gap:6px;text-align:center;padding:28px 18px;border:1px dashed var(--wes-beige);border-radius:10px;background:#fdf9fa;color:#6b4a45}
+.wes-dropzone:hover,.wes-dropzone.is-dragover{border-color:var(--wes-brick);background:var(--wes-tint)}
+.wes-dropzone[aria-invalid="true"]{border-color:#9b2c26;background:#fdf4f3}
+.wes-dropzone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.wes-dropzone__icon{width:36px;height:36px;color:var(--wes-raspberry)}
+.wes-dropzone strong{color:var(--wes-brick)}
+.wes-file-preview{display:flex;align-items:center;gap:16px;padding:12px;border:1px solid var(--wes-blush);border-radius:10px;background:#fff}
+.wes-file-preview__thumb{width:64px;height:64px;flex:none;border-radius:8px;object-fit:cover;background:var(--wes-tint);display:grid;place-items:center;font-weight:800;color:var(--wes-brick)}
+.wes-file-preview__meta{flex:1;min-width:0}
+.wes-file-preview__name{font-weight:600;color:var(--wes-maroon);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Landing: the two ways to register */
+.wes-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.wes-path{display:flex;flex-direction:column;gap:14px}
+.wes-path--featured{color:#fff;border:0;background:url("../assets/images/wes-hero-pattern.svg") center/cover no-repeat,var(--wes-crimson-dark)}
+.wes-page main .wes-path--featured h2{color:#fff}
+.wes-path--featured .wes-path__list li{color:#F6ECEF}
+.wes-path--featured .wes-path__list li::before{background:#fff}
+.wes-path--featured .wes-btn{background:#fff;border-color:#fff;color:var(--wes-maroon)}
+.wes-path--featured .wes-btn:hover{background:var(--wes-tint);border-color:var(--wes-tint)}
+.wes-path__list{list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1}
+.wes-path__list li{position:relative;padding-left:20px}
+.wes-path__list li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--wes-brick)}
+.wes-meta-pills{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:18px}
+.wes-meta-pills span{padding:5px 14px;border-radius:999px;border:1px solid rgba(246,236,239,.5);color:#fff;font-size:var(--wes-fs-small);font-weight:600}
+.wes-reg-foot{margin-top:28px;text-align:center}
+
+/* Sign-in card */
+.wes-signin-card{max-width:520px;margin:0 auto;text-align:center}
+.wes-signin-card__icon{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--wes-tint);color:var(--wes-brick)}
+.wes-signin-card__button{display:flex;justify-content:center;min-height:44px;margin:20px 0}
+.wes-demo-signin{width:100%;text-align:left}
+.wes-demo-signin .wes-cluster{flex-wrap:nowrap}
+.wes-demo-signin .wes-input{flex:1;min-width:0}
+@media(max-width:420px){.wes-demo-signin .wes-cluster{flex-wrap:wrap}}
+
+/* Status page */
+.wes-reg-id{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:1.4rem;font-weight:800;color:var(--wes-maroon);letter-spacing:.04em}
+.wes-reg-id--code{color:var(--wes-brick)}
+.wes-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.wes-stat{padding:16px;border-radius:8px;background:#fdf9fa;border:1px solid var(--wes-blush)}
+.wes-stat__value{font-family:var(--wes-font-head);font-size:1.75rem;font-weight:700;color:var(--wes-maroon);line-height:1.1}
+.wes-stat__label{font-size:var(--wes-fs-meta);color:#6b4a45;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.wes-stat--highlight{background:var(--wes-crimson-dark);border-color:var(--wes-crimson-dark)}
+.wes-stat--highlight .wes-stat__value,.wes-stat--highlight .wes-stat__label{color:#fff}
+.wes-progress__head{margin-bottom:8px;font-size:var(--wes-fs-small)}
+.wes-progress{height:10px;border-radius:999px;background:var(--wes-blush);overflow:hidden}
+.wes-progress__fill{height:100%;background:linear-gradient(90deg,var(--wes-crimson-dark),var(--wes-raspberry));border-radius:inherit}
+.wes-status-narrow{max-width:760px;margin:0 auto}
+
+/* Page states, pop-ups, toast */
+.wes-page-state{display:grid;place-items:center;gap:16px;padding:56px 16px;text-align:center;color:#6b4a45}
+.wes-page-state .wes-spinner{color:var(--wes-brick)}
+.wes-modal{border:0;padding:0;border-radius:10px;width:min(520px,calc(100vw - 32px));box-shadow:0 30px 60px -20px rgba(77,14,19,.55);color:var(--wes-brown)}
+.wes-modal::backdrop{background:rgba(77,14,19,.55)}
+.wes-modal__body{padding:32px;text-align:center}
+.wes-modal__icon{width:60px;height:60px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--wes-tint);color:var(--wes-brick);font-size:28px;font-weight:800}
+.wes-page .wes-modal h2{font-size:var(--wes-fs-h3);margin:0 0 10px}
+.wes-modal p{margin:0 0 8px}
+.wes-idbox{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0;padding:14px;border-radius:8px;background:var(--wes-tint);border:1px dashed var(--wes-brick)}
+.wes-idbox__value{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:1.35rem;font-weight:800;color:var(--wes-brick);letter-spacing:.06em}
+.wes-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:80;padding:10px 20px;border-radius:999px;background:var(--wes-maroon);color:#fff;font-size:var(--wes-fs-small);font-weight:600;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.wes-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.wes-reg-closed{margin-bottom:24px}
+.wes-mt-s{margin-top:12px}.wes-mt-m{margin-top:16px}.wes-mt-l{margin-top:24px}
+
+/* Fixes after visual check */
+.wes-page main .wes-section.wes-reg .wes-summary h2{font-size:var(--wes-fs-meta);line-height:1.4}
+.wes-page .wes-stack>*+*{margin-top:16px}
+.wes-page .wes-stack-lg>*+*{margin-top:24px}
+.wes-alert p strong{display:inline;margin:0}
+.wes-reg a:not(.wes-btn):not(.wes-linkbtn){color:var(--wes-brick);font-weight:600;text-underline-offset:3px}
+.wes-reg a:not(.wes-btn):not(.wes-linkbtn):hover{color:var(--wes-maroon)}
+
+/* Bigger "Continue with Google" button. Google renders it at a fixed height inside an iframe,
+   so it is scaled up a little on screens wide enough for it. */
+.wes-signin-card__button{margin:28px 0}
+@media(min-width:520px){
+  .wes-signin-card__button > div{transform:scale(1.15);transform-origin:center}
+  .wes-signin-card__button{margin:36px 0}
+}

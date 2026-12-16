@@ -1,0 +1,77 @@
+/* Events & Collaborations page: event "tickets" with a portrait photo, a gear date and the WES line pattern. */
+.wes-past__intro{max-width:680px;margin:0 0 48px;font-size:1.08rem}
+.wes-past__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 34px}
+@media(max-width:980px){.wes-past__grid{grid-template-columns:minmax(0,1fr);max-width:620px;margin:0 auto}}
+
+/* One ticket: photo | dashed tear line | text. Photo column is 3:4 portrait. */
+.wes-ticket{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:320px;filter:drop-shadow(0 8px 18px rgba(77,14,19,.16));transition:transform .2s;scroll-margin-top:110px}
+.wes-ticket:hover{transform:translateY(-4px)}
+
+.wes-ticket__photo{position:relative;display:block;padding:0;border:0;border-radius:14px 0 0 14px;overflow:hidden;background:var(--wes-crimson-dark);cursor:zoom-in}
+.wes-ticket__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.wes-ticket__photo:hover img,.wes-ticket__photo:focus-visible img{transform:scale(1.06)}
+/* maroon fade + gear/circuit pattern over the bottom of the photo (same pattern as the page banners) */
+.wes-ticket__photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:url("../assets/images/wes-hero-pattern.svg") left bottom/640px auto no-repeat,
+             linear-gradient(to top,rgba(77,14,19,.85) 0%,rgba(77,14,19,.3) 30%,rgba(77,14,19,0) 55%)}
+
+.wes-ticket__body{position:relative;background:#fff;border-radius:0 14px 14px 0;border-left:2px dashed var(--wes-pink);padding:30px 28px 24px;display:flex;flex-direction:column;gap:10px}
+.wes-ticket__body > *{position:relative}
+.wes-ticket__partner{padding-right:56px}
+
+/* Gear date: month + year inside a crimson gear on the top-right corner; it turns a little on hover */
+.wes-ticket__date{position:absolute!important;top:-26px;right:-16px;width:84px;height:84px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;line-height:1;z-index:2}
+.wes-ticket__cog{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s ease}
+.wes-ticket__cog path{fill:var(--wes-brick)}
+.wes-ticket__cog circle:nth-of-type(1){fill:var(--wes-crimson-dark)}
+.wes-ticket__cog circle:nth-of-type(2){fill:none;stroke:var(--wes-blush);stroke-width:1.2;stroke-dasharray:2 3}
+.wes-ticket:hover .wes-ticket__cog{transform:rotate(45deg)}
+.wes-ticket__month{position:relative;font-family:var(--wes-font-head);font-size:18px;font-weight:700;letter-spacing:.04em}
+.wes-ticket__year{position:relative;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--wes-blush);margin-top:3px}
+
+.wes-ticket__partner{margin:0;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wes-raspberry)}
+.wes-page .wes-ticket__name{margin:0;font-family:var(--wes-font-head);color:var(--wes-maroon);font-size:1.6rem;line-height:1.2}
+.wes-ticket__text{margin:0;font-size:.95rem;line-height:1.6}
+.wes-ticket__venue{margin:auto 0 0;padding-top:6px;display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--wes-crimson-dark)}
+.wes-ticket__venue svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Faint crimson pattern watermark in the bottom-right of the text side:
+   the banner pattern used as a mask, so its lines come out crimson on white. */
+.wes-ticket__body > .wes-ticket__ink{position:absolute;right:0;bottom:0;width:260px;height:170px;border-radius:0 0 14px 0;pointer-events:none;background:var(--wes-brick);
+  -webkit-mask:url("../assets/images/wes-hero-pattern.svg") right bottom/900px auto no-repeat;mask:url("../assets/images/wes-hero-pattern.svg") right bottom/900px auto no-repeat}
+
+/* Phones: narrower photo, smaller gear and type */
+@media(max-width:560px){
+  .wes-ticket{grid-template-columns:38% minmax(0,1fr);min-height:250px}
+  .wes-ticket__body{padding:22px 16px 18px;gap:7px}
+  .wes-ticket__date{width:64px;height:64px;top:-20px;right:-8px}
+  .wes-ticket__month{font-size:14px}.wes-ticket__year{font-size:9px}
+  .wes-page .wes-ticket__name{font-size:1.2rem}
+  .wes-ticket__partner{padding-right:44px}
+  .wes-ticket__text{font-size:.86rem;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.wes-ticket,.wes-ticket__photo img,.wes-ticket__cog{transition:none}}
+
+/* Arriving from a home-page news card (past-events.html#event-id): flash the ticket. */
+.wes-ticket:target{animation:wes-target 2.4s ease-out}
+@keyframes wes-target{0%,35%{filter:drop-shadow(0 0 0 #AE253F) drop-shadow(0 0 10px rgba(174,37,63,.8))}100%{filter:drop-shadow(0 8px 18px rgba(77,14,19,.16))}}
+
+/* Pop-up photo viewer: the event's photos large in the middle (portrait), page faded behind.
+   Click outside the photo, scroll or press Esc to close; arrows or swipe to move. */
+.wes-lb{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:5vh 5vw;background:rgba(255,246,249,.78);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;transition:opacity .2s ease;cursor:zoom-out}
+.wes-lb[hidden]{display:none}
+.wes-lb.is-on{opacity:1}
+.wes-lb__fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;transform:scale(.9);transition:transform .22s ease}
+.wes-lb.is-on .wes-lb__fig{transform:scale(1)}
+.wes-lb__img{display:block;height:min(72vh,800px);width:auto;max-width:86vw;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:6px solid #fff;background:#fff;box-shadow:0 0 0 2px var(--wes-blush),0 24px 70px rgba(77,14,19,.35);cursor:default}
+.wes-lb__cap{font-family:var(--wes-font-head);font-weight:700;color:var(--wes-maroon);font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.1;text-align:center}
+.wes-lb__btn,.wes-lb__close{position:absolute;border:0;border-radius:50%;background:#fff;color:var(--wes-maroon);cursor:pointer;box-shadow:0 3px 12px rgba(77,14,19,.22)}
+.wes-lb__btn{top:50%;transform:translateY(-50%);width:52px;height:52px;font:700 2rem/1 var(--wes-font-body);padding:0 0 5px}
+.wes-lb__btn--prev{left:3vw}.wes-lb__btn--next{right:3vw}
+.wes-lb__close{top:18px;right:18px;width:44px;height:44px;font:400 1.8rem/1 var(--wes-font-body);padding:0 0 3px}
+.wes-lb__btn:hover,.wes-lb__close:hover{color:var(--wes-brick)}
+.wes-lb__count{margin-top:-4px;text-align:center;font-size:.85rem;font-weight:700;letter-spacing:.14em;color:var(--wes-crimson-dark)}
+.wes-lb.is-single .wes-lb__btn,.wes-lb.is-single .wes-lb__count{display:none}
+.wes-lb__count:empty{display:none}
+@media(max-width:620px){.wes-lb__btn{width:40px;height:40px;font-size:1.7rem}.wes-lb__img{height:auto;width:86vw;max-height:64vh}}
+@media(prefers-reduced-motion:reduce){.wes-lb,.wes-lb__fig{transition:none}}

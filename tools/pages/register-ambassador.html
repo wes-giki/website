@@ -1,0 +1,47 @@
+
+<section class="wes-section wes-section--tint wes-reg" aria-label="Ambassador registration form"><div class="wes-wrap">
+<div class="wes-userbar" data-userbar hidden></div>
+<div id="app"><div class="wes-page-state"><span class="wes-spinner" aria-hidden="true"></span><p>Loading…</p></div></div>
+</div></section>
+
+<template id="form-template">
+<div class="wes-reg__layout">
+<form id="ambassador-form" class="wes-card" novalidate>
+<h2 class="wes-card__title">Your details</h2>
+<p class="wes-card__lead">IKHTIRAH’27 is open to female participants. If you also want to compete, register as a participant afterwards with the same Google account and CNIC, and your discount is applied automatically.</p>
+<div class="wes-row">
+<div class="wes-field wes-field--full"><label for="fullName">Full name <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="fullName" name="fullName" autocomplete="name" maxlength="80" required aria-describedby="fullName-err"><p class="wes-error" id="fullName-err" data-error-for="fullName"></p></div>
+<div class="wes-field"><label for="email">Email address <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="email" name="email" type="email" readonly aria-readonly="true" aria-describedby="email-hint email-err"><p class="wes-hint" id="email-hint">From your Google account. To use another email, sign out and sign in with that account.</p><p class="wes-error" id="email-err" data-error-for="email"></p></div>
+<div class="wes-field"><label for="whatsapp">WhatsApp number <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" maxlength="16" required aria-describedby="whatsapp-err"><p class="wes-error" id="whatsapp-err" data-error-for="whatsapp"></p></div>
+<div class="wes-field wes-field--full"><label for="cnic">CNIC <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input wes-mono" id="cnic" name="cnic" inputmode="numeric" placeholder="12345-1234567-2" maxlength="15" required aria-describedby="cnic-err"><p class="wes-error" id="cnic-err" data-error-for="cnic" aria-live="polite"></p></div>
+<div class="wes-field"><label for="city">City <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="city" name="city" autocomplete="address-level2" maxlength="60" required aria-describedby="city-err"><p class="wes-error" id="city-err" data-error-for="city"></p></div>
+<div class="wes-field"><label for="institute">Institute / Organization you’ll represent <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="institute" name="institute" autocomplete="organization" maxlength="120" required aria-describedby="institute-err"><p class="wes-error" id="institute-err" data-error-for="institute"></p></div>
+<div class="wes-field wes-field--full"><label for="ambassadorCode">Create your ambassador code <span class="wes-req" aria-hidden="true">*</span></label>
+<div class="wes-inputwrap"><input class="wes-input wes-input--code" id="ambassadorCode" name="ambassadorCode" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. GIKI2026" required aria-describedby="code-hint ambassadorCode-err"><span class="wes-inputwrap__status" id="code-status" aria-live="polite"></span></div>
+<p class="wes-hint" id="code-hint">4–20 letters or numbers, no spaces. Codes are case-sensitive: <span class="wes-mono">GIKI2026</span> and <span class="wes-mono">giki2026</span> are different codes.</p>
+<p class="wes-error" id="ambassadorCode-err" data-error-for="ambassadorCode"></p></div>
+</div>
+<div class="wes-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div id="submit-error" aria-live="assertive"></div>
+<div class="wes-step-actions"><button class="wes-btn" type="submit" id="submit-btn">Register as ambassador</button></div>
+</form>
+
+<aside class="wes-reg__aside" aria-label="Ambassador rewards">
+<div class="wes-card wes-summary">
+<h2>Your rewards</h2>
+<div class="wes-summary__lines" id="tiers"></div>
+<p class="wes-summary__note">Only referrals whose payment has been verified count. The discount comes off your total registration fee when you register as a participant.</p>
+</div>
+</aside>
+</div>
+</template>
+
+<dialog class="wes-modal" id="success-modal" aria-labelledby="success-title">
+<div class="wes-modal__body">
+<div class="wes-modal__icon" aria-hidden="true">★</div>
+<h2 id="success-title">You’re an IKHTIRAH’27 Ambassador!</h2>
+<p>Share your code with friends, classmates and fellows. A welcome email is on its way.</p>
+<div class="wes-idbox"><span class="wes-hint">Your code</span><span class="wes-idbox__value" id="success-code"></span><button type="button" class="wes-linkbtn" id="copy-code">Copy</button></div>
+<div class="wes-cluster wes-cluster--center wes-mt-m"><a class="wes-btn" href="register-participant.html">Register as a participant</a><a class="wes-btn wes-btn--ghost" href="register.html">Done</a></div>
+</div>
+</dialog>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<title>Become an Ambassador | Women Engineering Society, GIKI</title>
+<meta name="description" content="Register as an IKHTIRAH’27 ambassador, share your code and earn up to 100% off your registration.">
+<meta name="theme-color" content="#7A1527">
+<link rel="icon" href="assets/images/wes-logo.jpg">
+<link rel="stylesheet" href="css/wes-shared.css"><link rel="stylesheet" href="css/wes-register.css"><link rel="stylesheet" href="css/wes-type.css">
+<script src="js/wes-nav.js" defer></script>
+<script type="module" src="js/wes-reg/pages/ambassador.js"></script></head>
+<body class="wes-page"><a class="wes-skip" href="#main">Skip to content</a>
+<header class="wes-header"><div class="wes-wrap wes-header__row">
+<a class="wes-brand" href="index.html"><img src="assets/images/wes-logo.jpg" alt="Women Engineering Society logo"><span>Women Engineering Society<small>GIKI</small></span></a>
+<button class="wes-nav-toggle" aria-expanded="false" aria-controls="wes-nav">Menu</button>
+<nav class="wes-nav" id="wes-nav" aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="past-events.html">Events</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="contact.html">Contact Us</a></li><li><a class="wes-badge" href="register.html" aria-current="page">Sign in for IKHTIRAH’27</a></li>
+</ul></nav></div></header>
+<main id="main">
+<section class="wes-section wes-pagebanner"><div class="wes-wrap"><p class="wes-eyebrow">Ambassador registration</p><h1>Become an IKHTIRAH’27 Ambassador</h1><p class="wes-reg-banner__lead">Create your code, share it, and earn a discount on your own registration as the people you refer get verified.</p></div></section>
+
+<section class="wes-section wes-section--tint wes-reg" aria-label="Ambassador registration form"><div class="wes-wrap">
+<div class="wes-userbar" data-userbar hidden></div>
+<div id="app"><div class="wes-page-state"><span class="wes-spinner" aria-hidden="true"></span><p>Loading…</p></div></div>
+</div></section>
+
+<template id="form-template">
+<div class="wes-reg__layout">
+<form id="ambassador-form" class="wes-card" novalidate>
+<h2 class="wes-card__title">Your details</h2>
+<p class="wes-card__lead">IKHTIRAH’27 is open to female participants. If you also want to compete, register as a participant afterwards with the same Google account and CNIC, and your discount is applied automatically.</p>
+<div class="wes-row">
+<div class="wes-field wes-field--full"><label for="fullName">Full name <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="fullName" name="fullName" autocomplete="name" maxlength="80" required aria-describedby="fullName-err"><p class="wes-error" id="fullName-err" data-error-for="fullName"></p></div>
+<div class="wes-field"><label for="email">Email address <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="email" name="email" type="email" readonly aria-readonly="true" aria-describedby="email-hint email-err"><p class="wes-hint" id="email-hint">From your Google account. To use another email, sign out and sign in with that account.</p><p class="wes-error" id="email-err" data-error-for="email"></p></div>
+<div class="wes-field"><label for="whatsapp">WhatsApp number <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" maxlength="16" required aria-describedby="whatsapp-err"><p class="wes-error" id="whatsapp-err" data-error-for="whatsapp"></p></div>
+<div class="wes-field wes-field--full"><label for="cnic">CNIC <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input wes-mono" id="cnic" name="cnic" inputmode="numeric" placeholder="12345-1234567-2" maxlength="15" required aria-describedby="cnic-err"><p class="wes-error" id="cnic-err" data-error-for="cnic" aria-live="polite"></p></div>
+<div class="wes-field"><label for="city">City <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="city" name="city" autocomplete="address-level2" maxlength="60" required aria-describedby="city-err"><p class="wes-error" id="city-err" data-error-for="city"></p></div>
+<div class="wes-field"><label for="institute">Institute / Organization you’ll represent <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="institute" name="institute" autocomplete="organization" maxlength="120" required aria-describedby="institute-err"><p class="wes-error" id="institute-err" data-error-for="institute"></p></div>
+<div class="wes-field wes-field--full"><label for="ambassadorCode">Create your ambassador code <span class="wes-req" aria-hidden="true">*</span></label>
+<div class="wes-inputwrap"><input class="wes-input wes-input--code" id="ambassadorCode" name="ambassadorCode" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. GIKI2026" required aria-describedby="code-hint ambassadorCode-err"><span class="wes-inputwrap__status" id="code-status" aria-live="polite"></span></div>
+<p class="wes-hint" id="code-hint">4–20 letters or numbers, no spaces. Codes are case-sensitive: <span class="wes-mono">GIKI2026</span> and <span class="wes-mono">giki2026</span> are different codes.</p>
+<p class="wes-error" id="ambassadorCode-err" data-error-for="ambassadorCode"></p></div>
+</div>
+<div class="wes-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div id="submit-error" aria-live="assertive"></div>
+<div class="wes-step-actions"><button class="wes-btn" type="submit" id="submit-btn">Register as ambassador</button></div>
+</form>
+
+<aside class="wes-reg__aside" aria-label="Ambassador rewards">
+<div class="wes-card wes-summary">
+<h2>Your rewards</h2>
+<div class="wes-summary__lines" id="tiers"></div>
+<p class="wes-summary__note">Only referrals whose payment has been verified count. The discount comes off your total registration fee when you register as a participant.</p>
+</div>
+</aside>
+</div>
+</template>
+
+<dialog class="wes-modal" id="success-modal" aria-labelledby="success-title">
+<div class="wes-modal__body">
+<div class="wes-modal__icon" aria-hidden="true">★</div>
+<h2 id="success-title">You’re an IKHTIRAH’27 Ambassador!</h2>
+<p>Share your code with friends, classmates and fellows. A welcome email is on its way.</p>
+<div class="wes-idbox"><span class="wes-hint">Your code</span><span class="wes-idbox__value" id="success-code"></span><button type="button" class="wes-linkbtn" id="copy-code">Copy</button></div>
+<div class="wes-cluster wes-cluster--center wes-mt-m"><a class="wes-btn" href="register-participant.html">Register as a participant</a><a class="wes-btn wes-btn--ghost" href="register.html">Done</a></div>
+</div>
+</dialog>
+</main>
+<script>
+/* Safety net: if the page's scripts haven't started within 20 seconds (slow network or a stalled
+   local server), replace the spinner with a message and a Reload button. */
+setTimeout(function () {
+  var s = document.querySelector('#app > .wes-page-state');
+  if (s && /Loading/.test(s.textContent)) {
+    s.innerHTML = '<div class="wes-alert wes-alert--warning" role="alert"><span class="wes-alert__icon" aria-hidden="true">!</span><div><strong>This is taking longer than expected</strong><p>Please check your internet connection and reload the page.</p></div></div><button class="wes-btn" type="button" onclick="location.reload()">Reload</button>';
+  }
+}, 20000);
+</script>
+<noscript><div class="wes-wrap"><p class="wes-alert wes-alert--warning">Please turn on JavaScript in your browser to register.</p></div></noscript>
+
+<footer class="wes-footer"><div class="wes-wrap"><div class="wes-footer__grid">
+<div class="wes-footer__brand"><img src="assets/images/wes-logo.jpg" alt=""><span>Women Engineering Society<br><small style="font:400 .95rem system-ui;color:#E1C2CF">Ghulam Ishaq Khan Institute of Engineering Sciences and Technology</small></span></div>
+<div><h2>Explore</h2><a href="index.html">Home</a><a href="about.html">About</a><a href="past-events.html">Events</a><a href="alumni.html">Alumni</a><a href="contact.html">Contact Us</a></div>
+<div><h2>Join</h2><a href="register.html">Register for IKHTIRAH’27</a><a href="my-status.html">My registration status</a><a href="mailto:wes.gikinstitute@gmail.com" target="_blank" rel="noopener">wes.gikinstitute@gmail.com</a></div>
+</div><p class="wes-footer__legal">&copy; 2026 Women Engineering Society, GIKI. All rights reserved.</p></div></footer>
+</body></html>

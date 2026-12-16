@@ -1,0 +1,78 @@
+/* WES shared tokens + header/footer/buttons. All classes prefixed .wes- to avoid collisions. */
+:root{
+  --wes-brown:#422520; --wes-maroon:#4D0E13; --wes-beige:#C8A49F; --wes-brick:#AE253F;
+  --wes-pink:#CF93A9; --wes-raspberry:#B15176;
+  --wes-blush:#E1C2CF; --wes-tint:#F6ECEF;
+  --wes-font-head:Georgia,"Times New Roman",serif;
+  --wes-font-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wes-max:1100px; --wes-crimson-dark:#7A1527;
+  --wes-header-bg:#E1C2CF; /* top header bar (soft pink, same as --wes-blush) */
+}
+.wes-page{margin:0;font-family:var(--wes-font-body);color:var(--wes-brown);line-height:1.65;background:#fff}
+.wes-page *{box-sizing:border-box}
+.wes-page img{max-width:100%;height:auto}
+.wes-page h1,.wes-page h2,.wes-page h3{font-family:var(--wes-font-head);color:var(--wes-maroon);line-height:1.15;margin:0 0 .5em}
+.wes-wrap{max-width:var(--wes-max);margin:0 auto;padding:0 24px}
+.wes-skip{position:absolute;left:-999px}.wes-skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+.wes-page :focus-visible{outline:3px solid var(--wes-brick);outline-offset:2px}
+.wes-header{border-bottom:1px solid var(--wes-maroon);background:var(--wes-header-bg);position:sticky;top:0;z-index:20}
+.wes-header__row{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+.wes-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--wes-maroon);font-family:var(--wes-font-head);font-weight:700}
+.wes-brand img{width:52px;height:52px;object-fit:contain;border-radius:6px}
+.wes-brand small{display:block;font:600 .7rem var(--wes-font-body);letter-spacing:.2em;color:var(--wes-crimson-dark)}
+.wes-nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.wes-nav a{color:var(--wes-maroon);text-decoration:none;font-weight:600;padding:6px 0;border-bottom:2px solid transparent}
+.wes-nav a:hover{border-color:var(--wes-maroon)}
+.wes-nav a[aria-current="page"]{border-color:var(--wes-brick)}
+.wes-nav-toggle{display:none;background:none;border:1px solid var(--wes-maroon);border-radius:6px;padding:8px 12px;color:var(--wes-maroon);font:600 .9rem var(--wes-font-body);cursor:pointer}
+.wes-btn{display:inline-block;background:var(--wes-brick);color:#fff;border:2px solid var(--wes-brick);padding:12px 24px;border-radius:6px;font:700 1rem var(--wes-font-body);text-decoration:none;text-align:center;cursor:pointer;transition:background .15s}
+.wes-btn:hover{background:var(--wes-maroon);border-color:var(--wes-maroon)}
+.wes-btn--ghost{background:transparent;color:var(--wes-maroon);border-color:var(--wes-maroon)}
+.wes-btn--ghost:hover{background:var(--wes-maroon);color:#fff}
+.wes-eyebrow{display:flex;align-items:center;gap:12px;color:var(--wes-brick);font-weight:700;margin-bottom:12px}
+.wes-eyebrow::before{content:"";width:36px;height:2px;background:var(--wes-brick)}
+.wes-footer{background:var(--wes-maroon);color:var(--wes-blush);padding:48px 0 24px}
+.wes-footer__grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.wes-footer h2{font:700 .8rem var(--wes-font-body);letter-spacing:.15em;color:#fff;text-transform:uppercase}
+.wes-footer a{color:var(--wes-blush);text-decoration:none;display:block;padding:3px 0}.wes-footer a:hover{color:#fff;text-decoration:underline}
+.wes-footer__brand{display:flex;gap:14px;align-items:center;font-family:var(--wes-font-head);color:#fff;font-weight:700;font-size:1.15rem}
+.wes-footer__brand img{width:64px;background:#fff;border-radius:6px;padding:4px}
+.wes-footer__legal{border-top:1px solid rgba(225,194,207,.25);margin-top:32px;padding-top:16px;font-size:.9rem}
+@media(max-width:760px){
+  .wes-nav-toggle{display:block}
+  .wes-nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--wes-header-bg);border-bottom:1px solid var(--wes-maroon);padding:12px 24px}
+  .wes-nav.is-open{display:block}.wes-nav ul{flex-direction:column;gap:6px}
+  .wes-footer__grid{grid-template-columns:1fr}
+}
+
+.wes-nav a.wes-badge{background:var(--wes-brick);color:#fff;padding:6px 18px;border-radius:999px;border:0}
+.wes-nav a.wes-badge:hover{background:var(--wes-maroon)}
+.wes-nav a.wes-badge[aria-current="page"]{box-shadow:0 0 0 2px var(--wes-header-bg),0 0 0 4px var(--wes-maroon)}
+
+.wes-pagebanner{background:var(--wes-crimson-dark);color:#fff}
+.wes-pagebanner h1,.wes-pagebanner .wes-eyebrow{color:#fff}.wes-pagebanner .wes-eyebrow::before{background:#fff}
+
+/* Safe areas (phones with notches) + reduced motion */
+html{color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+.wes-page{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wes-header{top:env(safe-area-inset-top,0px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Seven nav links: tighten on mid widths, switch to the Menu button below 960px */
+@media(max-width:1100px){.wes-nav ul{gap:20px}}
+@media(max-width:960px){
+  .wes-nav-toggle{display:block}
+  .wes-nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--wes-header-bg);border-bottom:1px solid var(--wes-maroon);padding:12px 24px}
+  .wes-nav.is-open{display:block}.wes-nav ul{flex-direction:column;gap:6px}
+}
+
+/* Page title banners (About, Events, Alumni, Contact): the same gear/honeycomb line pattern as the home hero,
+   over the dark crimson. Pattern file: assets/images/wes-hero-pattern.svg. */
+.wes-pagebanner{background:url("../assets/images/wes-hero-pattern.svg") center/cover no-repeat,var(--wes-crimson-dark)}
+
+/* Page title banners: one size for every page's title and the same banner height.
+   Change the title size here (clamp = smallest, preferred, largest). */
+.wes-pagebanner{padding:64px 0}
+.wes-page .wes-pagebanner h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;margin:0;text-wrap:balance}
+.wes-pagebanner .wes-eyebrow{margin-bottom:12px}
+@media(max-width:860px){.wes-pagebanner{padding:44px 0}}

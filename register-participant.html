@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<title>Participant registration | Women Engineering Society, GIKI</title>
+<meta name="description" content="Register as a participant for IKHTIRAH’27 by WES GIKI.">
+<meta name="theme-color" content="#7A1527">
+<link rel="icon" href="assets/images/wes-logo.jpg">
+<link rel="stylesheet" href="css/wes-shared.css"><link rel="stylesheet" href="css/wes-register.css"><link rel="stylesheet" href="css/wes-type.css">
+<script src="js/wes-nav.js" defer></script>
+<script type="module" src="js/wes-reg/pages/participant.js"></script></head>
+<body class="wes-page"><a class="wes-skip" href="#main">Skip to content</a>
+<header class="wes-header"><div class="wes-wrap wes-header__row">
+<a class="wes-brand" href="index.html"><img src="assets/images/wes-logo.jpg" alt="Women Engineering Society logo"><span>Women Engineering Society<small>GIKI</small></span></a>
+<button class="wes-nav-toggle" aria-expanded="false" aria-controls="wes-nav">Menu</button>
+<nav class="wes-nav" id="wes-nav" aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="past-events.html">Events</a></li><li><a href="alumni.html">Alumni</a></li><li><a href="contact.html">Contact Us</a></li><li><a class="wes-badge" href="register.html" aria-current="page">Sign in for IKHTIRAH’27</a></li>
+</ul></nav></div></header>
+<main id="main">
+<section class="wes-section wes-pagebanner"><div class="wes-wrap"><p class="wes-eyebrow">Participant registration</p><h1>Register for IKHTIRAH’27</h1><p class="wes-reg-banner__lead">Four short steps. Your fee updates as you go, and you’ll pay and upload your receipt at the end.</p></div></section>
+
+<section class="wes-section wes-section--tint wes-reg" aria-label="Participant registration form"><div class="wes-wrap">
+<div class="wes-userbar" data-userbar hidden></div>
+<div id="app"><div class="wes-page-state"><span class="wes-spinner" aria-hidden="true"></span><p>Loading registration details…</p></div></div>
+</div></section>
+
+<template id="form-template">
+<div class="wes-reg__layout">
+<form id="participant-form" class="wes-card" novalidate>
+<ol class="wes-stepper" aria-label="Registration progress">
+<li class="wes-stepper__item" data-step-indicator><span class="wes-stepper__bar"></span><span class="wes-stepper__label">1 · Details</span></li>
+<li class="wes-stepper__item" data-step-indicator><span class="wes-stepper__bar"></span><span class="wes-stepper__label">2 · Modules</span></li>
+<li class="wes-stepper__item" data-step-indicator><span class="wes-stepper__bar"></span><span class="wes-stepper__label">3 · Stay &amp; travel</span></li>
+<li class="wes-stepper__item" data-step-indicator><span class="wes-stepper__bar"></span><span class="wes-stepper__label">4 · Payment</span></li>
+</ol>
+
+<!-- Step 1: personal details -->
+<section data-step aria-labelledby="s1-title">
+<h2 id="s1-title" class="wes-card__title">Your details</h2>
+<p class="wes-card__lead">IKHTIRAH’27 is open to female participants. Your email comes from your Google sign-in, so all IKHTIRAH’27 emails reach the right inbox.</p>
+<div class="wes-row">
+<div class="wes-field wes-field--full"><label for="fullName">Full name <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="fullName" name="fullName" autocomplete="name" maxlength="80" required aria-describedby="fullName-err"><p class="wes-error" id="fullName-err" data-error-for="fullName"></p></div>
+<div class="wes-field"><label for="email">Email address <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="email" name="email" type="email" readonly aria-readonly="true" aria-describedby="email-hint email-err"><p class="wes-hint" id="email-hint">From your Google account. To use another email, sign out and sign in with that account.</p><p class="wes-error" id="email-err" data-error-for="email"></p></div>
+<div class="wes-field"><label for="whatsapp">WhatsApp number <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" maxlength="16" required aria-describedby="whatsapp-hint whatsapp-err"><p class="wes-hint" id="whatsapp-hint">Used to add you to the IKHTIRAH’27 WhatsApp community.</p><p class="wes-error" id="whatsapp-err" data-error-for="whatsapp"></p></div>
+<div class="wes-field wes-field--full"><label for="cnic">CNIC <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input wes-mono" id="cnic" name="cnic" inputmode="numeric" placeholder="12345-1234567-2" maxlength="15" required aria-describedby="cnic-err"><p class="wes-error" id="cnic-err" data-error-for="cnic" aria-live="polite"></p><div id="cnic-notice" aria-live="polite"></div></div>
+<div class="wes-field"><label for="city">City <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="city" name="city" autocomplete="address-level2" maxlength="60" required aria-describedby="city-err"><p class="wes-error" id="city-err" data-error-for="city"></p></div>
+<div class="wes-field"><label for="institute">Institute / Organization <span class="wes-req" aria-hidden="true">*</span></label><input class="wes-input" id="institute" name="institute" autocomplete="organization" maxlength="120" required aria-describedby="institute-err"><p class="wes-error" id="institute-err" data-error-for="institute"></p></div>
+</div>
+<div class="wes-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="wes-step-actions"><button class="wes-btn" type="button" data-next>Continue to modules</button></div>
+</section>
+
+<!-- Step 2: modules -->
+<section data-step aria-labelledby="s2-title" hidden>
+<h2 id="s2-title" class="wes-card__title">Choose your modules</h2>
+<p class="wes-card__lead" id="modules-lead">Select at least one module. Startup modules need a category.</p>
+<fieldset class="wes-fieldset" data-field="modules" aria-describedby="modules-lead modules-err">
+<legend class="wes-visually-hidden">Modules</legend>
+<div class="wes-choices" id="module-list"></div>
+</fieldset>
+<p class="wes-error" id="modules-err" data-error-for="modules" aria-live="polite"></p>
+<div class="wes-step-actions"><button class="wes-btn wes-btn--ghost" type="button" data-back>Back</button><button class="wes-btn" type="button" data-next>Continue</button></div>
+</section>
+
+<!-- Step 3: room, transport, ambassador code -->
+<section data-step aria-labelledby="s3-title" hidden>
+<h2 id="s3-title" class="wes-card__title">Stay &amp; travel</h2>
+<div class="wes-stack-lg">
+<fieldset class="wes-fieldset" data-field="accommodation" aria-describedby="acc-note accommodation-err">
+<legend class="wes-legend">Do you want a separate room with a private bathroom? <span class="wes-req" aria-hidden="true">*</span></legend>
+<p class="wes-hint" id="acc-note"></p>
+<div class="wes-mt-s wes-choices wes-choices--2" id="accommodation-list"></div>
+<p class="wes-error" id="accommodation-err" data-error-for="accommodation"></p>
+</fieldset>
+<fieldset class="wes-fieldset" data-field="transport" aria-describedby="transport-err">
+<legend class="wes-legend">Do you require transport? <span class="wes-req" aria-hidden="true">*</span></legend>
+<div class="wes-mt-s wes-choices wes-choices--2" id="transport-list"></div>
+<p class="wes-error" id="transport-err" data-error-for="transport"></p>
+</fieldset>
+<div id="code-section" class="wes-field"><label for="ambassadorCode">Ambassador referral code <span class="wes-field__opt">(optional)</span></label>
+<div class="wes-inputwrap"><input class="wes-input wes-input--code" id="ambassadorCode" name="ambassadorCode" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="code-hint ambassadorCode-err"><span class="wes-inputwrap__status" id="code-status" aria-live="polite"></span></div>
+<p class="wes-hint" id="code-hint">If an ambassador referred you, enter their code exactly as given. Codes are case-sensitive.</p>
+<p class="wes-error" id="ambassadorCode-err" data-error-for="ambassadorCode"></p></div>
+<div id="ambassador-notice"></div>
+</div>
+<div class="wes-step-actions"><button class="wes-btn wes-btn--ghost" type="button" data-back>Back</button><button class="wes-btn" type="button" data-next>Continue to payment</button></div>
+</section>
+
+<!-- Step 4: review and pay -->
+<section data-step aria-labelledby="s4-title" hidden>
+<h2 id="s4-title" class="wes-card__title">Review &amp; pay</h2>
+<p class="wes-card__lead">Check your details, pay the total shown, then upload your receipt.</p>
+<dl class="wes-review" id="review"></dl>
+<hr class="wes-divider-line">
+<h3 class="wes-legend">Pay <span id="pay-amount" class="wes-mono"></span></h3>
+<p id="payment-instructions"></p>
+<div class="wes-accounts" id="accounts"></div>
+<div class="wes-mt-l wes-field" data-field="receipt" id="receipt-field">
+<span class="wes-field__label" id="receipt-label">Payment receipt <span class="wes-req" aria-hidden="true">*</span></span>
+<div class="wes-dropzone" aria-labelledby="receipt-label" aria-describedby="receipt-hint">
+<svg class="wes-dropzone__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+<span><strong>Click to upload</strong> or drag your receipt here</span>
+<span class="wes-hint" id="receipt-hint">JPG, PNG, WebP or PDF, up to <span data-max-mb>5</span> MB</span>
+<input type="file" name="receipt" accept="image/jpeg,image/png,image/webp,application/pdf" aria-labelledby="receipt-label">
+</div>
+<div data-preview hidden></div>
+<p class="wes-error" data-error-for="receipt" aria-live="polite"></p>
+</div>
+<label class="wes-check" data-field="confirm"><input type="checkbox" name="confirm" aria-describedby="confirm-err"><span>I confirm that my details are correct and that I have paid the total amount shown.</span></label>
+<p class="wes-error" id="confirm-err" data-error-for="confirm"></p>
+<div id="submit-error" aria-live="assertive" class="wes-mt-m"></div>
+<div class="wes-step-actions"><button class="wes-btn wes-btn--ghost" type="button" data-back>Back</button><button class="wes-btn" type="submit" id="submit-btn">Submit registration</button></div>
+</section>
+
+<div class="wes-feebar" aria-hidden="true"><span>Total</span><strong id="fee-bar-total">Rs. 0</strong></div>
+</form>
+
+<aside class="wes-reg__aside" aria-label="Fee summary">
+<div class="wes-card wes-summary" aria-live="polite">
+<h2>Fee summary</h2>
+<div class="wes-summary__lines" id="summary-lines"></div>
+<div class="wes-summary__total"><span>Total</span><span class="wes-summary__amount" id="summary-total">Rs. 0</span></div>
+<p class="wes-summary__note">The standard fee includes a shared common room with communal bathrooms.</p>
+</div>
+</aside>
+</div>
+</template>
+
+<dialog class="wes-modal" id="success-modal" aria-labelledby="success-title">
+<div class="wes-modal__body">
+<div class="wes-modal__icon" aria-hidden="true">✓</div>
+<h2 id="success-title">Thank you for registering for IKHTIRAH’27!</h2>
+<p>Your registration has been received. Our team will contact you shortly.</p>
+<div class="wes-idbox"><span class="wes-hint">Registration ID</span><span class="wes-idbox__value" id="success-id"></span><button type="button" class="wes-linkbtn" id="copy-id">Copy</button></div>
+<p class="wes-hint">A confirmation email is on its way to <strong id="success-email"></strong>. Payment verification takes 3–4 working days.</p>
+<div class="wes-cluster wes-cluster--center wes-mt-m"><a class="wes-btn" href="my-status.html">View my status</a><a class="wes-btn wes-btn--ghost" href="register.html">Done</a></div>
+</div>
+</dialog>
+</main>
+<script>
+/* Safety net: if the page's scripts haven't started within 20 seconds (slow network or a stalled
+   local server), replace the spinner with a message and a Reload button. */
+setTimeout(function () {
+  var s = document.querySelector('#app > .wes-page-state');
+  if (s && /Loading/.test(s.textContent)) {
+    s.innerHTML = '<div class="wes-alert wes-alert--warning" role="alert"><span class="wes-alert__icon" aria-hidden="true">!</span><div><strong>This is taking longer than expected</strong><p>Please check your internet connection and reload the page.</p></div></div><button class="wes-btn" type="button" onclick="location.reload()">Reload</button>';
+  }
+}, 20000);
+</script>
+<noscript><div class="wes-wrap"><p class="wes-alert wes-alert--warning">Please turn on JavaScript in your browser to register.</p></div></noscript>
+
+<footer class="wes-footer"><div class="wes-wrap"><div class="wes-footer__grid">
+<div class="wes-footer__brand"><img src="assets/images/wes-logo.jpg" alt=""><span>Women Engineering Society<br><small style="font:400 .95rem system-ui;color:#E1C2CF">Ghulam Ishaq Khan Institute of Engineering Sciences and Technology</small></span></div>
+<div><h2>Explore</h2><a href="index.html">Home</a><a href="about.html">About</a><a href="past-events.html">Events</a><a href="alumni.html">Alumni</a><a href="contact.html">Contact Us</a></div>
+<div><h2>Join</h2><a href="register.html">Register for IKHTIRAH’27</a><a href="my-status.html">My registration status</a><a href="mailto:wes.gikinstitute@gmail.com" target="_blank" rel="noopener">wes.gikinstitute@gmail.com</a></div>
+</div><p class="wes-footer__legal">&copy; 2026 Women Engineering Society, GIKI. All rights reserved.</p></div></footer>
+</body></html>

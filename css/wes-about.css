@@ -1,0 +1,88 @@
+/* About page only (shares .wes-section, .wes-two, .wes-quote, .wes-placeholder with home) */
+.wes-section{padding:72px 0}.wes-section--tint{background:var(--wes-tint)}
+.wes-section h1{font-size:clamp(2.2rem,5vw,3.4rem)}.wes-section h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+.wes-two{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+.wes-quote{font-family:var(--wes-font-head);font-size:clamp(1.5rem,4vw,2.2rem);color:var(--wes-maroon);font-style:italic;border-left:4px solid var(--wes-brick);padding-left:20px;margin:0}
+.wes-placeholder{border:2px dashed var(--wes-beige);border-radius:6px;padding:28px;background:#fff}
+.wes-lead{font-size:1.15rem;max-width:62ch}
+.wes-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.wes-pillars article{background:#fff;border:1px solid var(--wes-blush);border-top:3px solid var(--wes-brick);border-radius:6px;padding:24px}
+.wes-pillars h3{font-size:1.4rem}.wes-pillars p{margin:0}
+.wes-team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px}
+.wes-member h3{font-size:1.15rem;margin:12px 0 2px}.wes-member p{margin:0;color:var(--wes-raspberry);font-weight:600}
+.wes-member__photo{aspect-ratio:1;background:var(--wes-blush);border-radius:6px}
+@media(max-width:860px){.wes-two,.wes-pillars{grid-template-columns:1fr}.wes-team{grid-template-columns:repeat(2,1fr)}.wes-section{padding:48px 0}}
+
+.wes-about-hero{background:var(--wes-raspberry);color:#fff}
+.wes-about-hero h1,.wes-about-hero .wes-eyebrow{color:#fff}.wes-about-hero .wes-eyebrow::before{background:#fff}
+.wes-infocard{background:var(--wes-blush);border-radius:6px;padding:28px}.wes-infocard p{margin:0 0 .8em}.wes-infocard p:last-child{margin:0}
+
+/* Core team: polaroid-style cards, like the council posters. 4 per row on laptops, 2 on phones; the last row is centred. */
+.wes-team{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 24px;margin-top:28px}
+.wes-member{flex:0 1 calc((100% - 72px)/4);background:#F4F0EA;border:1px solid #E6DED6;padding:12px 12px 16px;border-radius:4px;box-shadow:0 2px 0 rgba(66,37,32,.06),0 10px 24px -14px rgba(77,14,19,.35);text-align:center}
+.wes-member__photo{display:block;width:100%;height:auto;aspect-ratio:520/493;object-fit:cover;border-radius:2px;background:var(--wes-blush)}
+.wes-member h3{font-size:1.12rem;margin:14px 0 2px;color:#933A60}
+.wes-member p{margin:0;color:var(--wes-brown);font-weight:700;font-size:.92rem;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:860px){.wes-member{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:420px){.wes-member{padding:8px 8px 12px}.wes-member h3{font-size:1rem}.wes-member p{font-size:.8rem}}
+
+/* Photos on the About text cards: full-bleed at the top of each card. Files in assets/images/about/. */
+.wes-infocard--photo{overflow:hidden}
+.wes-page .wes-infocard__img{display:block;width:calc(100% + 56px);max-width:none;margin:-28px -28px 22px;aspect-ratio:4/3;object-fit:cover;background:var(--wes-pink)}
+.wes-infocard--photo .wes-infocard__img[src*="vision"]{aspect-ratio:16/9}
+.wes-pillars article.wes-pillar--photo{padding:0 0 24px;overflow:hidden}
+.wes-pillar__img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:18px;background:var(--wes-blush)}
+.wes-pillar--photo h3,.wes-pillar--photo p{padding:0 24px}
+
+/* Our vision on laptops: photo on the left, text beside it. Stacks (photo on top) below 861px. */
+@media(min-width:861px){
+  .wes-two.wes-vision{grid-template-columns:1fr;gap:4px}
+  .wes-infocard--side{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);padding:0;align-items:stretch}
+  .wes-page .wes-infocard--side .wes-infocard__img{width:100%;height:100%;margin:0;aspect-ratio:16/9}
+  .wes-infocard--side .wes-infocard__text{padding:28px 30px;display:flex;flex-direction:column;justify-content:center}
+}
+
+/* What we do: text laid over the photo, on a maroon fade at the bottom so it stays readable. */
+.wes-pillars article.wes-pillar--overlay{position:relative;padding:0;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;border:0;border-top:3px solid var(--wes-brick);background:var(--wes-maroon);isolation:isolate}
+.wes-pillar--overlay .wes-pillar__img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;object-fit:cover;z-index:-2}
+.wes-pillar--overlay::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(77,14,19,.8) 0%,rgba(77,14,19,.62) 40%,rgba(77,14,19,.18) 70%,rgba(77,14,19,0) 85%)}
+.wes-pillar--overlay .wes-pillar__text{padding:22px 24px 24px}
+.wes-pillar--overlay h3,.wes-pillar--overlay p{padding:0}
+.wes-page .wes-pillar--overlay h3{color:#fff;margin:0 0 8px}
+.wes-pillar--overlay p{color:#fff;text-shadow:0 1px 3px rgba(40,6,12,.75),0 0 12px rgba(40,6,12,.45)}
+.wes-pillar--overlay h3{text-shadow:0 1px 3px rgba(40,6,12,.75)}
+@media(max-width:860px){.wes-pillars article.wes-pillar--overlay{min-height:380px}}
+
+/* Our current team: one wide group photo above the core member cards. */
+.wes-teamphoto{margin:24px 0 0;border-radius:6px;overflow:hidden;box-shadow:0 14px 30px -20px rgba(77,14,19,.5);background:var(--wes-blush)}
+.wes-teamphoto img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
+.wes-members-eyebrow{margin-top:56px}
+@media(max-width:600px){.wes-members-eyebrow{margin-top:40px}}
+
+/* Other members: same polaroid cards, smaller, 5 across on laptops (3 on tablets, 2 on phones); no role line */
+.wes-team--others .wes-member{flex-basis:calc((100% - 96px)/5);padding:10px 10px 14px}
+.wes-team--others .wes-member h3{margin:12px 0 0}
+@media(max-width:960px){.wes-team--others .wes-member{flex-basis:calc((100% - 48px)/3)}}
+@media(max-width:600px){.wes-team--others .wes-member{flex-basis:calc((100% - 24px)/2)}}
+
+
+/* Team sub-headings (no eyebrow above them) */
+.wes-page .wes-members-h{margin-top:64px}
+@media(max-width:600px){.wes-page .wes-members-h{margin-top:44px}}
+
+/* Divider between team groups: a fading line with a small diamond in the middle */
+.wes-team-divider{position:relative;height:1px;border:0;margin:64px auto 0;max-width:720px;background:linear-gradient(90deg,rgba(174,69,63,0),rgba(174,69,63,.55) 30%,rgba(174,69,63,.55) 70%,rgba(174,69,63,0));overflow:visible}
+.wes-team-divider::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;background:var(--wes-blush,#F6EAEE);border:2px solid var(--wes-brick,#AE453F);transform:translate(-50%,-50%) rotate(45deg)}
+.wes-page .wes-team-divider + .wes-members-h{margin-top:48px}
+@media(max-width:600px){.wes-team-divider{margin-top:44px}.wes-page .wes-team-divider + .wes-members-h{margin-top:34px}}
+
+/* "What We Stand For" + "Our Community": two equal, matching cards side by side */
+.wes-two--even{grid-template-columns:1fr 1fr;align-items:stretch}
+.wes-two--even .wes-two__col{display:flex;flex-direction:column}
+.wes-page .wes-two--even h2{white-space:nowrap}
+.wes-two--even .wes-infocard{flex:1;display:flex;flex-direction:column}
+.wes-page .wes-two--even .wes-infocard__img{aspect-ratio:3/2}
+@media(max-width:860px){
+  .wes-two--even{grid-template-columns:1fr;gap:44px}
+  .wes-page .wes-two--even h2{white-space:normal}
+}
